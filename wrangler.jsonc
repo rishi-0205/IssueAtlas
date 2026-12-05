@@ -1,0 +1,43 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "issue-atlas",
+  "main": "src/server.ts",
+  "compatibility_date": "2026-12-04",
+  "compatibility_flags": ["nodejs_compat"],
+  "ai": {
+    "binding": "AI",
+    "remote": true
+  },
+  "observability": {
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/agents/*", "/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "IssueAtlasAgent",
+        "class_name": "IssueAtlasAgent"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["IssueAtlasAgent"]
+    }
+  ],
+  "workflows": [
+    {
+      "name": "issue-investigation-workflow",
+      "binding": "ISSUE_INVESTIGATION_WORKFLOW",
+      "class_name": "IssueInvestigationWorkflow"
+    }
+  ]
+}

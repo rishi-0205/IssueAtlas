@@ -1,0 +1,39 @@
+{
+  "name": "issue-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub issue navigator and root-cause investigator built with Cloudflare Agents SDK, Workflows, SQLite Durable Objects, and Workers AI",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build && concurrently -n worker,vite -c cyan,magenta \"npx wrangler dev --port 8787\" \"npx vite --port 5173\"",
+    "build": "vite build",
+    "deploy": "npm run build && npx wrangler deploy",
+    "types": "npx wrangler types env.d.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-sdk/provider": "^4.0.0",
+    "@ai-sdk/react": "^4.0.0",
+    "@cloudflare/ai-chat": "^0.12.4",
+    "agents": "^0.35.0",
+    "ai": "^7.0.0",
+    "lucide-react": "^0.511.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.9",
+    "wrangler": "^4.113.0"
+  }
+}
